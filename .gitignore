@@ -45,7 +45,9 @@ out/
 
 ### Local runtime and experiment outputs ###
 firecracker-assets/
-docs/benchmarks/
+docs/benchmarks/*
+!docs/benchmarks/README.md
+!docs/benchmarks/reports/
 *.log
 __pycache__/
 .pytest_cache/

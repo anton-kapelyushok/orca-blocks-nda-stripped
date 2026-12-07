@@ -15,6 +15,7 @@ The research explores Firecracker microVMs, container isolation with Sysbox, laz
 
 - [Two-node demo](demos/overlaybd-two-node/README.md) — the main demonstration and its source.
 - [Architecture and data flows](demos/overlaybd-two-node/architecture.md) — how the demo works.
+- [Benchmark results](docs/benchmarks/README.md) — historical startup, disk-I/O, and snapshot/resume measurements.
 - [Prototype services](cmd/) and [storage implementation](pkg/storage/) — the experimental implementation.
 
 Confidential material and private deployment details have been removed. Some examples contain placeholders. This is not production-ready software.

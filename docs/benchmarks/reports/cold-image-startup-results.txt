@@ -1,0 +1,50 @@
+cold-image startup benchmark
+============================
+
+date=2026-06-08T10:28:18.792Z
+normal_image_direct=127.0.0.1:15110/orca-cold-image:cold-blob-256
+normal_image_proxy=127.0.0.1:15111/orca-cold-image:cold-blob-256
+lazy_image_direct=127.0.0.1:15110/orca-cold-image-esgz:cold-blob-256
+lazy_image_proxy=127.0.0.1:15111/orca-cold-image-esgz:cold-blob-256
+blob_mb=256
+rootfs_size_mb=1024
+toxiproxy_latency_ms=20
+toxiproxy_bandwidth_kbps=10000
+
+Summary
+-------
+
+Path                 Operation              Time
+-------------------  --------------------  --------
+Orca VM+NBD          buildImage              70520 ms
+Orca VM+NBD          startEnv                 8652 ms
+Orca VM+NBD          first_user_output        6466 ms
+No VM lazy layers    rpull                     990 ms
+No VM lazy layers    run                       854 ms
+No VM lazy layers    rpull+run                1844 ms
+
+Orca buildImage steps
+---------------------
+
+Step                           Time
+-----------------------------  --------
+prepare_workdir                      0 ms
+pull_image                       30199 ms
+inspect_image                       66 ms
+write_image_inspect                  0 ms
+create_container                  1056 ms
+export_rootfs_tar                 1786 ms
+remove_container                   490 ms
+create_rootfs_file                   0 ms
+mkfs_ext4                           76 ms
+prepare_mount_dir                    0 ms
+mount_rootfs                        17 ms
+unpack_rootfs_tar                  679 ms
+prepare_guest_dirs                   0 ms
+write_guest_image_inspect            0 ms
+write_guest_image_ref                0 ms
+write_guest_rootfs_meta              0 ms
+unmount_rootfs                    1480 ms
+create_volume                        9 ms
+import_rootfs_snapshot           34524 ms
+record_base_image                   18 ms
