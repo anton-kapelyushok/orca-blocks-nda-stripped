@@ -1,0 +1,14 @@
+.git
+.gradle
+.gocache
+.tmp
+firecracker-assets
+.idea
+.kotlin
+build
+out
+bin
+__pycache__
+.pytest_cache
+*.iml
+HELP.md
