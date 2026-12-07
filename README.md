@@ -1,21 +1,24 @@
-# Orca Blocks — Sandbox Research
+# Orca Blocks - Sandbox Research
 
-Research repository investigating different approaches to running **isolated sandbox environments**, conducted in **May–June 2026**.
+This is the initial research repo I used to make the case for changing our sandbox runtime architecture at JetBrains. It contains experiments from May-June 2026 with different isolation, storage, and snapshotting approaches. There was a lot of implementation and migration work after this, but this is where it started.
 
-This repository is **highly unstructured**: a collection of experiments, scripts, demos, and notes—not a finished product or a ready-to-run project.
+The main questions were how to start environments without downloading an entire disk image, preserve their state across nodes, and understand the performance tradeoffs of each approach.
 
-## Main Value
+## What I Explored
 
-- **Proof that the concepts work:** demos exploring sandbox execution, lazy image loading, and preserving state across nodes.
-- **A semi-working proof of concept:** experimental code showing how the pieces fit together, with incomplete paths and rough edges.
-
-The research explores Firecracker microVMs, container isolation with Sysbox, lazy images with OverlayBD and eStargz, and a custom block-storage backend.
+- Firecracker microVMs and NBD-backed disks with lazy loading from S3.
+- A custom block-storage backend with caching, writable overlays, and snapshots.
+- Container-based alternatives using Sysbox, OverlayBD, and eStargz.
+- Startup latency, disk I/O, and snapshot/resume behavior across these approaches.
 
 ## Where To Look
 
-- [Two-node demo](demos/overlaybd-two-node/README.md) — the main demonstration and its source.
-- [Architecture and data flows](demos/overlaybd-two-node/architecture.md) — how the demo works.
-- [Benchmark results](docs/benchmarks/README.md) — historical startup, disk-I/O, and snapshot/resume measurements.
-- [Prototype services](cmd/) and [storage implementation](pkg/storage/) — the experimental implementation.
+- [Benchmark results](docs/benchmarks/README.md) - archived measurements with setup details and caveats, including Firecracker file-versus-NBD comparisons.
+- [Firecracker and NBD experiments](scripts/measure-firecracker-file-vs-nbd.py) - a comparison of file-backed disks and different NBD read strategies. Some supporting code is absent from this public copy.
+- [Storage implementation](pkg/storage/) - lazy reads from object storage, caching, writable overlays, and snapshot commits. The [tests](pkg/storage/backend_test.go) cover reads, writes, commits, and resuming state across nodes.
+- [Prototype services](cmd/) - experimental services used to explore how the pieces fit together.
+- [Two-node demo](demos/overlaybd-two-node/README.md) and [architecture notes](demos/overlaybd-two-node/architecture.md) - the separate Sysbox/OverlayBD path, demonstrating lazy startup and preserving filesystem changes across nodes.
 
-Confidential material and private deployment details have been removed. Some examples contain placeholders. This is not production-ready software.
+## Scope Of This Copy
+
+This is a research prototype, not the later production implementation. Confidential material and private deployment details have been removed, and some examples contain placeholders or refer to components that are not included. The code and historical results are here to read and explore; the full set of experiments is not ready to run as-is.
