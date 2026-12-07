@@ -1,12 +1,16 @@
 # Orca Blocks MVP
 
-This standalone distribution retains the reusable storage prototype and generic development tools. Company-specific experiments, raw benchmark runs, generated environment metadata, pricing material, and commercial planning documents are excluded. Git history starts with this distribution rather than inheriting earlier repository content.
+This standalone distribution preserves the storage prototype, demo source, and technical documentation. Private deployment details, raw environment logs, pricing material, and commercial planning documents are excluded. Git history starts with this distribution rather than inheriting earlier repository content.
 
 This is a local-development prototype: it has no authentication or encryption and includes example service credentials. Do not expose it directly to the internet or use those credentials in a deployed environment.
 
 This repository contains a local Docker Compose prototype for the hard storage path of a remote-execution block backend. It emulates two execution nodes with independent persistent local caches, MinIO as durable S3-compatible chunk storage, and Postgres metadata for volumes, snapshots, and scheduling hints.
 
 ublk, auth, encryption, Kubernetes, and advanced prefetch are intentionally out of scope. Firecracker is present as an MVP runtime for proving the lazy block path, not yet as a production VM product. The current runtimes are thin test/debug surfaces over the storage package. The Firecracker path uses vhost-user-blk to expose an image root filesystem backed by the storage package.
+
+## Demo Source And Documentation
+
+For code review, start with the [two-node demo](demos/overlaybd-two-node/README.md), its [architecture and data flows](demos/overlaybd-two-node/architecture.md), and the [registry and garbage-collection notes](demos/overlaybd-two-node/demo.md). The demo explores a separate Sysbox/OverlayBD path; it is not the Docker Compose storage backend described below. Deployment values are redacted placeholders, and no setup is needed to read the code.
 
 ## Architecture
 
